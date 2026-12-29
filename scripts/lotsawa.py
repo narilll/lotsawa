@@ -2,7 +2,7 @@
 """Mechanical steps of the lotsawa workflow: segmentation, draft comparison, assembly, lint.
 
 Usage:
-  lotsawa.py segment original.md -o drafts/source.md [--delim auto|terma|shad]
+  lotsawa.py segment original.md -o drafts/source.md [--delim auto|terma|shad|mixed]
   lotsawa.py compare --source drafts/source.md --draft F=a.md[,b.md] --draft C=c.md
                      [-o drafts/review.md] [--ratio 0.4]
   lotsawa.py build --source drafts/source.md --base drafts/fable-tib.md [--base ...]
@@ -249,6 +249,9 @@ def split_units(text, mode):
     """Splits into units. Punctuation belongs to the preceding unit, ༈ to the following one."""
     if mode == 'terma':
         pat = f'(?<=[{TERMA_SHAD}])'
+    elif mode == 'mixed':
+        # prose commentary quoting terma verse: boundary after a run of any shad or ༔
+        pat = f'(?<=[{SHAD}{NYIS_SHAD}{TERMA_SHAD}])(?![\\s]*[{SHAD}{NYIS_SHAD}{TERMA_SHAD}])'
     else:
         # the boundary is after a whole run of shads (`། །`, `།།`, `༎`), including any spaces in it
         pat = f'(?<=[{SHAD}{NYIS_SHAD}])(?![\\s]*[{SHAD}{NYIS_SHAD}])'
@@ -1044,6 +1047,21 @@ def cmd_selftest(_args):
             else:
                 assert len(segs) >= 3, 'shad mode: ༈ did not split units'
 
+        orig = td / 'mixed.md'
+        orig.write_text(FIXTURE_TERMA, encoding='utf-8')
+        out = td / 'mixed_source.md'
+        ns = argparse.Namespace(original=str(orig), out=str(out), delim='mixed', note=None)
+        _warn = _err = 0
+        cmd_segment(ns)
+        segs = parse_source(out)
+        recon = norm_tib(''.join(s.tib for s in segs.values()))
+        assert recon == norm_tib(FIXTURE_TERMA), 'mixed: reconstruction'
+        assert all(not is_punct_only(s.tib) for s in segs.values()), 'mixed: punct-only'
+        assert not any('ཞེས་བཟླས་པ་བྱ།' in s.tib and 'ཐུན་གྱི་མཐར།༔' in s.tib
+                       for s in segs.values()), 'mixed: prose rubric fused with terma verse'
+        types = [s.type for s in sorted(segs.values(), key=lambda s: float(s.num))]
+        print(f'selftest mixed: {len(segs)} segments, types {types}')
+
     assert target_syl('mou drahou zemi') == 5, 'target_syl: vowel-run count'
     assert target_syl('KÉŽ SE JEJICH KLAM') == 5, 'target_syl: uppercase + accented'
     assert pho_tokens('Kéž se jejich klam, rozplyne!') == \
@@ -1117,7 +1135,7 @@ def main():
     p = sub.add_parser('segment')
     p.add_argument('original')
     p.add_argument('-o', '--out', required=True)
-    p.add_argument('--delim', choices=['auto', 'terma', 'shad'], default='auto')
+    p.add_argument('--delim', choices=['auto', 'terma', 'shad', 'mixed'], default='auto')
     p.add_argument('--note')
     p.set_defaults(fn=cmd_segment)
 

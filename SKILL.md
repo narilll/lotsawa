@@ -143,7 +143,7 @@ off (root terms, main sadhanas, > 300 segments).
      delimiter (`༔` ≥ 2× → terma mode, otherwise shad), splits a long opening block without `༔` into verse and prose, types the
      segments heuristically (`?` = uncertain type, listed on stdout) and **verifies the reconstruction** (segments joined back
      == original). Review the `?` segments and fix types by hand; for texts with prose notation (rol tshig) force
-     `--delim shad`.
+     `--delim shad`. For prose commentaries that also quote terma verse (both ། and ༔ throughout), use `--delim mixed`, which splits on both.
    - **EPUB**: it is a ZIP — `unzip -o` into the scratchpad, find the XHTML content files (usually under `OEBPS/` or `OPS/`),
      and run `python3 <skill>/scripts/segment_lotsawa_epub.py <content.html> "<text folder>/drafts/source.md"`. Do NOT require
      pandoc (not installed). Lotsawa House EPUBs mark paragraphs with classes

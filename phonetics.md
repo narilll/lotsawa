@@ -71,6 +71,7 @@ published translations) variant:
 | འཕྲུལ, འཁྲུལ | **TRÜL** | THRÜL (15× vs. 6×, 10× vs. 7×, in published Czech translations) |
 | ཨ | **AH** | A (13× vs. 5×, in published Czech translations) |
 | བྱིན | **DŽIN** | ČHIN (14× vs. 3×, in published Czech translations) |
+| བྱང | **ČHANG** | DŽANG (user decision 2026-12-09: ČHANG ČHUB, ČHANG SEM as in Sater Ngöndro; ལྗང stays DŽANG) |
 
 ### Merged compounds — exception to "one syllable = one token"
 

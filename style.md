@@ -90,6 +90,11 @@ it; another target language writes its own with the same four sections.
   prostor and „prostornost" (0 attestations), `kun 'dus` as ztělesnění, sjednocení and
   vtělení (0×), `grub` as realizace and uskutečnění — the attested variant always wins.
   Go over your own terms before you finish the draft.
+- **Avoid English-mediated calques of stock phrases.** `rtse gcig` is not „jednobodový"
+  (from *one-pointed*) — write „soustředěný do jediného bodu" / „s myslí upřenou".
+  `chos 'khor bskor` is „roztáčet kolo dharmy", never „otáčet kolem dharmy" (heard aloud
+  as the preposition *kolem*). `gesar` in the Seven-Line Prayer is „v srdci lotosového
+  květu", not „v pylovém srdci".
 
 ## Colophon credit template
 
